@@ -1,567 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeSpark Snippet Creator</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #1a1a2e;
-            color: #e6e6e6;
-            min-height: 100vh;
-            padding: 20px;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        h1 {
-            color: #00b4d8;
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        h1 i {
-            font-size: 2.5rem;
-        }
-
-        .tagline {
-            font-size: 1.2rem;
-            color: #a9d6e5;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        @media (max-width: 900px) {
-            .main-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .form-section,
-        .preview-section {
-            background-color: #16213e;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .section-title {
-            color: #00b4d8;
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #0f3460;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #a9d6e5;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 12px 15px;
-            background-color: #0f3460;
-            border: 1px solid #1a759f;
-            border-radius: 8px;
-            color: #e6e6e6;
-            font-size: 1rem;
-            transition: all 0.3s;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #00b4d8;
-            box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-            font-family: monospace;
-            line-height: 1.5;
-        }
-
-        .command-textarea {
-            min-height: 120px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.95rem;
-        }
-
-        .preview-card {
-            background-color: #0f3460;
-            border-radius: 8px;
-            padding: 25px;
-            margin-top: 15px;
-            border-left: 5px solid #00b4d8;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .preview-item {
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #1a759f;
-        }
-
-        .preview-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .preview-label {
-            color: #00b4d8;
-            font-weight: 600;
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-
-        .preview-value {
-            color: #e6e6e6;
-            padding: 8px 12px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 6px;
-            white-space: pre-wrap;
-            font-family: monospace;
-        }
-
-        .category-tag {
-            display: inline-block;
-            background-color: #1a759f;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background-color: #00b4d8;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #0096c7;
-            transform: translateY(-3px);
-            box-shadow: 0 7px 15px rgba(0, 180, 216, 0.3);
-        }
-
-        .btn-secondary {
-            background-color: #6c757d;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background-color: #5a6268;
-            transform: translateY(-3px);
-        }
-
-        .response-section {
-            background-color: #16213e;
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 30px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .response-title {
-            color: #00b4d8;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        #apiResponse {
-            background-color: #0f3460;
-            padding: 20px;
-            border-radius: 8px;
-            min-height: 100px;
-            font-family: monospace;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            border: 1px solid #1a759f;
-        }
-
-        .success {
-            color: #4cc9f0;
-            border-color: #4cc9f0;
-        }
-
-        .error {
-            color: #f72585;
-            border-color: #f72585;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            color: #00b4d8;
-            font-size: 1.2rem;
-            margin: 20px 0;
-        }
-
-        .loading i {
-            margin-right: 10px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 40px;
-            padding: 20px;
-            color: #a9d6e5;
-            font-size: 0.9rem;
-            border-top: 1px solid #0f3460;
-        }
-
-        .example-link {
-            color: #00b4d8;
-            cursor: pointer;
-            text-decoration: underline;
-            font-size: 0.9rem;
-            margin-left: 10px;
-        }
-
-        .example-link:hover {
-            color: #4cc9f0;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeSpark - Add Command</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #020617;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.7);
+      border: 1px solid #1f2937;
+    }
+    h1 {
+      margin-bottom: 4px;
+      font-size: 24px;
+    }
+    p.subtitle {
+      margin-top: 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #4b5563;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px #22c55e55;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+      font-family: Consolas, "Fira Code", monospace;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    button {
+      background: #22c55e;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #16a34a;
+    }
+    .status {
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .status.success {
+      color: #4ade80;
+    }
+    .status.error {
+      color: #f97373;
+    }
+    pre {
+      margin-top: 10px;
+      padding: 10px;
+      background: #020617;
+      border-radius: 8px;
+      font-size: 12px;
+      max-height: 200px;
+      overflow: auto;
+      border: 1px solid #1f2937;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <header>
-            <h1><i class="fas fa-code"></i> CodeSpark Snippet Creator</h1>
-            <p class="tagline">Create and submit code snippets to the CodeSpark API with this intuitive interface.
-                Perfect for saving your favorite commands, code examples, and snippets for later use.</p>
-        </header>
+  <div class="container">
+    <h1>CodeSpark – Create Snippet</h1>
+    <p class="subtitle">Submit a command snippet to <code>/api/codespark</code></p>
 
-        <div class="main-content">
-            <section class="form-section">
-                <h2 class="section-title"><i class="fas fa-edit"></i> Snippet Details</h2>
+    <form id="codesparkForm">
+      <div class="field">
+        <label for="code">Code (Title)</label>
+        <input
+          type="text"
+          id="code"
+          name="code"
+          placeholder="Update Github"
+          required
+        />
+      </div>
 
-                <div class="form-group">
-                    <label for="code">Snippet Name:</label>
-                    <input type="text" id="code" placeholder="e.g., Update Github" value="">
-                    <div class="example-link" id="exampleName">Load example</div>
-                </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <input
+          type="text"
+          id="description"
+          name="description"
+          placeholder="Commit and push changes"
+          required
+        />
+      </div>
 
-                <div class="form-group">
-                    <label for="description">Description:</label>
-                    <textarea id="description" placeholder="Brief description of what this snippet does"></textarea>
-                    <div class="example-link" id="exampleDesc">Load example</div>
-                </div>
+      <div class="field">
+        <label for="command">Command</label>
+        <textarea
+          id="command"
+          name="command"
+          placeholder='git add .
+git commit -m "Update: Your commit message here"
+git push'
+          required
+        ></textarea>
+      </div>
 
-                <div class="form-group">
-                    <label for="command">Command/Code:</label>
-                    <textarea id="command" class="command-textarea" placeholder="Enter your command or code here">
-</textarea>
-                    <div class="example-link" id="exampleCommand">Load example</div>
-                </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <input
+          type="text"
+          id="category"
+          name="category"
+          placeholder="Git"
+          value="Git"
+          required
+        />
+      </div>
 
-                <div class="form-group">
-                    <label for="category">Category:</label>
-                    <select id="category">
-                        <option value="Git" selected>Git</option>
-                        <option value="JavaScript">JavaScript</option>
-                        <option value="CSS">CSS</option>
-                        <option value="HTML">HTML</option>
-                        <option value="Node.js">Node.js</option>
-                        <option value="Python">Python</option>
-                        <option value="Shell">Shell</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-            </section>
+      <button type="submit">Submit</button>
+    </form>
 
-            <section class="preview-section">
-                <h2 class="section-title"><i class="fas fa-eye"></i> Preview</h2>
-                <p>This is how your snippet will look when submitted to the API:</p>
+    <div id="status" class="status"></div>
+    <pre id="responseBox" style="display:none;"></pre>
+  </div>
 
-                <div class="preview-card">
-                    <div class="preview-item">
-                        <div class="preview-label">Snippet Name:</div>
-                        <div class="preview-value" id="previewCode">Update Github</div>
-                    </div>
+  <script>
+    const form = document.getElementById("codesparkForm");
+    const statusDiv = document.getElementById("status");
+    const responseBox = document.getElementById("responseBox");
 
-                    <div class="preview-item">
-                        <div class="preview-label">Description:</div>
-                        <div class="preview-value" id="previewDescription">Commit and push changes to GitHub repository
-                        </div>
-                    </div>
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-                    <div class="preview-item">
-                        <div class="preview-label">Command/Code:</div>
-                        <div class="preview-value" id="previewCommand">git add .
-                            git commit -m "Update: Your commit message here"
-                            git push</div>
-                    </div>
+      statusDiv.textContent = "Submitting...";
+      statusDiv.className = "status";
+      responseBox.style.display = "none";
+      responseBox.textContent = "";
 
-                    <div class="preview-item">
-                        <div class="preview-label">Category:</div>
-                        <div id="previewCategory" class="category-tag">Git</div>
-                    </div>
-                </div>
+      const payload = {
+        code: document.getElementById("code").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        command: document.getElementById("command").value,
+        category: document.getElementById("category").value.trim()
+      };
 
-                <div class="loading" id="loadingIndicator">
-                    <i class="fas fa-spinner"></i> Sending snippet to API...
-                </div>
-            </section>
-        </div>
+      const myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
 
-        <div class="buttons">
-            <button class="btn btn-primary" id="submitBtn">
-                <i class="fas fa-paper-plane"></i> Submit to CodeSpark API
-            </button>
-            <button class="btn btn-secondary" id="resetBtn">
-                <i class="fas fa-redo"></i> Reset Form
-            </button>
-        </div>
+      const requestOptions = {
+        method: "POST",
+        headers: myHeaders,
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      };
 
-        <section class="response-section">
-            <h2 class="section-title"><i class="fas fa-server"></i> API Response</h2>
-            <div id="apiResponse">Submit a snippet to see the API response here.</div>
-        </section>
+      fetch("https://loadapi.vercel.app/api/codespark", requestOptions)
+        .then(async (response) => {
+          const text = await response.text();
+          let parsed;
+          try {
+            parsed = JSON.parse(text);
+          } catch {
+            parsed = text;
+          }
 
-        <footer>
-            <p>CodeSpark Snippet Creator | Using fetch() to POST JSON data to
-                <code>https://loadapi.vercel.app/api/codespark</code></p>
-            <p>This is a frontend interface for testing the CodeSpark API. All data is sent as JSON with appropriate
-                headers.</p>
-        </footer>
-    </div>
+          if (!response.ok) {
+            throw { status: response.status, body: parsed };
+          }
 
-    <script>
-        // DOM Elements
-        const codeInput = document.getElementById('code');
-        const descriptionInput = document.getElementById('description');
-        const commandInput = document.getElementById('command');
-        const categoryInput = document.getElementById('category');
-        const submitBtn = document.getElementById('submitBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const apiResponse = document.getElementById('apiResponse');
-        const loadingIndicator = document.getElementById('loadingIndicator');
-
-        // Preview elements
-        const previewCode = document.getElementById('previewCode');
-        const previewDescription = document.getElementById('previewDescription');
-        const previewCommand = document.getElementById('previewCommand');
-        const previewCategory = document.getElementById('previewCategory');
-
-        // Example data
-        const examples = {
-            name: [
-                "Update Github",
-                "React Component",
-                "Express Server Setup",
-                "CSS Grid Layout"
-            ],
-            description: [
-                "Commit and push changes to GitHub repository",
-                "Create a functional React component with hooks",
-                "Basic Express.js server with middleware",
-                "Responsive grid layout with CSS Grid"
-            ],
-            command: [
-                `git add .\ngit commit -m "Update: Your commit message here"\ngit push`,
-                `import React, { useState } from 'react';\n\nconst MyComponent = () => {\n  const [count, setCount] = useState(0);\n  \n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>Increment</button>\n    </div>\n  );\n};\n\nexport default MyComponent;`,
-                `const express = require('express');\nconst app = express();\nconst port = 3000;\n\napp.use(express.json());\n\napp.get('/', (req, res) => {\n  res.send('Hello World!');\n});\n\napp.listen(port, () => {\n  console.log(\`Server running at http://localhost:\${port}\`);\n});`,
-                `.container {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));\n  gap: 20px;\n  padding: 20px;\n}\n\n.item {\n  background-color: #f0f0f0;\n  padding: 15px;\n  border-radius: 5px;\n}`
-            ]
-        };
-
-        // Update preview in real-time
-        function updatePreview() {
-            previewCode.textContent = codeInput.value || "(empty)";
-            previewDescription.textContent = descriptionInput.value || "(empty)";
-            previewCommand.textContent = commandInput.value || "(empty)";
-            previewCategory.textContent = categoryInput.value;
-            previewCategory.className = "category-tag";
-        }
-
-        // Initialize preview
-        updatePreview();
-
-        // Add event listeners for real-time preview updates
-        codeInput.addEventListener('input', updatePreview);
-        descriptionInput.addEventListener('input', updatePreview);
-        commandInput.addEventListener('input', updatePreview);
-        categoryInput.addEventListener('change', updatePreview);
-
-        // Example link functionality
-        document.getElementById('exampleName').addEventListener('click', function () {
-            const randomIndex = Math.floor(Math.random() * examples.name.length);
-            codeInput.value = examples.name[randomIndex];
-            updatePreview();
+          statusDiv.textContent = "Success! Snippet saved.";
+          statusDiv.className = "status success";
+          responseBox.style.display = "block";
+          responseBox.textContent =
+            typeof parsed === "string"
+              ? parsed
+              : JSON.stringify(parsed, null, 2);
+        })
+        .catch((error) => {
+          console.error(error);
+          statusDiv.textContent = "Error while saving snippet.";
+          statusDiv.className = "status error";
+          responseBox.style.display = "block";
+          responseBox.textContent =
+            typeof error === "string"
+              ? error
+              : JSON.stringify(error, null, 2);
         });
-
-        document.getElementById('exampleDesc').addEventListener('click', function () {
-            const randomIndex = Math.floor(Math.random() * examples.description.length);
-            descriptionInput.value = examples.description[randomIndex];
-            updatePreview();
-        });
-
-        document.getElementById('exampleCommand').addEventListener('click', function () {
-            const randomIndex = Math.floor(Math.random() * examples.command.length);
-            commandInput.value = examples.command[randomIndex];
-            updatePreview();
-        });
-
-        // Submit function - using the exact fetch code from the provided example
-        async function submitSnippet() {
-            // Show loading indicator
-            loadingIndicator.style.display = 'block';
-            apiResponse.textContent = '';
-            apiResponse.className = '';
-
-            // Prepare data exactly as in the example
-            const myHeaders = new Headers();
-            myHeaders.append("Content-Type", "application/json");
-
-            const raw = JSON.stringify({
-                "code": codeInput.value,
-                "description": descriptionInput.value,
-                "command": commandInput.value,
-                "category": categoryInput.value
-            });
-
-            const requestOptions = {
-                method: "POST",
-                headers: myHeaders,
-                body: raw,
-                redirect: "follow"
-            };
-
-            try {
-                const response = await fetch("https://loadapi.vercel.app/api/codespark", requestOptions);
-                const result = await response.text();
-
-                // Display response
-                apiResponse.textContent = result;
-                apiResponse.classList.add('success');
-
-                // Try to parse and format if it's JSON
-                try {
-                    const parsedResult = JSON.parse(result);
-                    apiResponse.textContent = JSON.stringify(parsedResult, null, 2);
-                } catch (e) {
-                    // If not JSON, keep as text
-                }
-            } catch (error) {
-                apiResponse.textContent = `Error: ${error.message}`;
-                apiResponse.classList.add('error');
-                console.error(error);
-            } finally {
-                loadingIndicator.style.display = 'none';
-            }
-        }
-
-        // Reset form function
-        function resetForm() {
-            codeInput.value = "Update Github";
-            descriptionInput.value = "Commit and push changes to GitHub repository";
-            commandInput.value = "git add .\ngit commit -m \"Update: Your commit message here\"\ngit push";
-            categoryInput.value = "Git";
-            apiResponse.textContent = "Submit a snippet to see the API response here.";
-            apiResponse.className = "";
-            updatePreview();
-        }
-
-        // Event listeners for buttons
-        submitBtn.addEventListener('click', submitSnippet);
-        resetBtn.addEventListener('click', resetForm);
-
-        // Add keyboard shortcut (Ctrl+Enter to submit)
-        document.addEventListener('keydown', function (e) {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                submitSnippet();
-            }
-        });
-
-        // Initialize with the exact example from the provided code
-        window.onload = function () {
-            console.log("CodeSpark Snippet Creator initialized with example data.");
-            console.log("Press Ctrl+Enter to submit the form.");
-        };
-    </script>
+    });
+  </script>
 </body>
-
 </html>
